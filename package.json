@@ -1,0 +1,9 @@
+{
+  "name": "silent-mittens-ultimate",
+  "version": "1.0.0",
+  "description": "Silent Mittens running full Stockfish 19 on all CPU cores",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "stockfish": "19.0.1" }
+}
