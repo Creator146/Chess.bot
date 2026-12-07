@@ -19,8 +19,11 @@ http.createServer((req, res) => {
     if (ENGINE_FILES.has(name)) file = path.join(ENGINE, name);
   } else {
     const rel = url === '/' ? 'index.html' : url.replace(/^\/+/, '');
-    const p = path.normalize(path.join(PUBLIC, rel));
-    if (p.startsWith(PUBLIC)) file = p;
+    // look in public/ first, then next to server.js (GitHub web uploads often drop the folder)
+    for (const dir of [PUBLIC, __dirname]) {
+      const p = path.normalize(path.join(dir, rel));
+      if (p.startsWith(dir) && fs.existsSync(p) && !fs.statSync(p).isDirectory() && !/server\.js$|package(-lock)?\.json$/.test(p)) { file = p; break; }
+    }
   }
   if (!file || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('Not found'); }
   const headers = {
